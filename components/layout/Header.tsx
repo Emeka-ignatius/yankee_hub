@@ -1,10 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { NAV_LINKS, SITE_NAME } from "@/lib/constants";
+import { NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -15,12 +16,15 @@ export function Header() {
     <header className="fixed top-0 z-50 w-full liquid-glass-dark">
       <nav className="mx-auto flex h-18 max-w-[1400px] items-center justify-between px-6 lg:px-12">
         {/* Logo */}
-        <Link
-          href="/"
-          className="text-xl font-bold tracking-tight text-cream"
-          style={{ fontFamily: "var(--font-playfair)" }}
-        >
-          {SITE_NAME}
+        <Link href="/" className="relative flex-shrink-0">
+          <Image
+            src="/logo-transparent.png"
+            alt="Yankee Hub"
+            width={60}
+            height={60}
+            className="h-12 w-auto brightness-0 invert"
+            priority
+          />
         </Link>
 
         {/* Desktop Nav */}

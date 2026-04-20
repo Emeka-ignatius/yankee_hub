@@ -9,14 +9,18 @@ const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]; // expo out
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-end overflow-hidden bg-obsidian">
-      {/* Background Image — cinematic crop, low brightness */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1543007631-283050bb3e8c?w=1920&h=1080&fit=crop&q=80')",
-        }}
-      >
+      {/* Background Video — cinematic, auto-playing, muted */}
+      <div className="absolute inset-0 scale-105">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover"
+          poster="https://images.unsplash.com/photo-1543007631-283050bb3e8c?w=1920&h=1080&fit=crop&q=80"
+        >
+          <source src="/videos/yankee_hub_video.mp4" type="video/mp4" />
+        </video>
         {/* Layered cinematic gradients */}
         <div className="absolute inset-0 bg-obsidian/50" />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent" />
