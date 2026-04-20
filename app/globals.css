@@ -1,26 +1,302 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* ── Yankee Hub Color System ──────────────────── */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+
+  /* ── Brand Colors ─────────────────────────────── */
+  --color-wine: var(--wine);
+  --color-gold: var(--gold);
+  --color-gold-warm: var(--gold-warm);
+  --color-obsidian: var(--obsidian);
+  --color-cream: var(--cream);
+  --color-charcoal: var(--charcoal);
+  --color-taupe: var(--taupe);
+
+  /* ── Typography ───────────────────────────────── */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+  --font-heading: var(--font-cormorant);
+  --font-accent: var(--font-montserrat);
   --font-mono: var(--font-geist-mono);
+
+  /* ── Border Radius ────────────────────────────── */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* ── Yankee Hub Brand Palette ─────────────────── */
+  --wine: oklch(0.25 0.18 15);          /* #4A0E0E — Deep Wine */
+  --gold: oklch(0.72 0.15 70);          /* #D4AF37 — Champagne Gold */
+  --gold-warm: oklch(0.68 0.12 70);     /* #C9A961 — Warm Gold */
+  --obsidian: oklch(0.15 0.01 0);       /* #1A1A1A — Obsidian Black */
+  --cream: oklch(0.96 0.01 90);         /* #F5F5DC — Soft Cream */
+  --charcoal: oklch(0.22 0.01 0);       /* #2D2D2D — Charcoal Gray */
+  --taupe: oklch(0.92 0.01 90);         /* #E8E8E0 — Light Taupe */
+
+  /* ── Semantic Color Mapping ───────────────────── */
+  --background: oklch(0.96 0.01 90);    /* Soft Cream */
+  --foreground: oklch(0.15 0.01 0);     /* Obsidian Black */
+  --card: oklch(1 0 0);                 /* White */
+  --card-foreground: oklch(0.15 0.01 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.01 0);
+  --primary: oklch(0.25 0.18 15);       /* Deep Wine */
+  --primary-foreground: oklch(0.96 0.01 90); /* Cream */
+  --secondary: oklch(0.92 0.01 90);     /* Light Taupe */
+  --secondary-foreground: oklch(0.15 0.01 0);
+  --muted: oklch(0.92 0.01 90);
+  --muted-foreground: oklch(0.45 0.01 0);
+  --accent: oklch(0.72 0.15 70);        /* Champagne Gold */
+  --accent-foreground: oklch(0.15 0.01 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.90 0.01 90);        /* Light Taupe border */
+  --input: oklch(0.95 0.005 90);
+  --ring: oklch(0.72 0.15 70);          /* Gold ring */
+  --radius: 0.25rem;                    /* 4px — minimal luxury */
+
+  /* ── Spacing (8px base) ───────────────────────── */
+  --spacing-xs: 0.5rem;    /* 8px */
+  --spacing-sm: 1rem;      /* 16px */
+  --spacing-md: 1.5rem;    /* 24px */
+  --spacing-lg: 3rem;      /* 48px */
+  --spacing-xl: 4rem;      /* 64px */
+  --spacing-2xl: 6rem;     /* 96px */
+
+  /* ── Shadows ──────────────────────────────────── */
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-deep: 0 16px 48px rgba(0, 0, 0, 0.15);
+  --shadow-extra: 0 24px 64px rgba(0, 0, 0, 0.2);
+
+  /* ── Easing ───────────────────────────────────── */
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-smooth: cubic-bezier(0.42, 0, 0.58, 1);
+  --ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Durations ────────────────────────────────── */
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 500ms;
+  --dur-scroll: 800ms;
+  --dur-cinematic: 1200ms;
+}
+
+/* ── Scroll-Driven Animations ───────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes parallax {
+  from { transform: translateY(0px); }
+  to   { transform: translateY(-60px); }
+}
+
+/* ── Scroll Indicator Bounce ────────────────────── */
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50%      { transform: translateY(8px); opacity: 0.5; }
+}
+
+/* ── Marquee ────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Text Reveal Clip ───────────────────────────── */
+@keyframes clip-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* ── Line Draw ──────────────────────────────────── */
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── Film Grain Texture ─────────────────────────── */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -200%;
+  width: 400%;
+  height: 400%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+/* ── Liquid Glass Surface ───────────────────────── */
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    oklch(100% 0 0 / 0.06) 0%,
+    oklch(100% 0 0 / 0.02) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid oklch(100% 0 0 / 0.08);
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.1),
+    0 8px 32px oklch(0% 0 0 / 0.15);
+}
+.liquid-glass-dark {
+  background: linear-gradient(
+    135deg,
+    oklch(0% 0 0 / 0.4) 0%,
+    oklch(0% 0 0 / 0.2) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid oklch(100% 0 0 / 0.06);
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.05),
+    0 8px 32px oklch(0% 0 0 / 0.4);
+}
+
+/* ── Horizontal Divider Line ────────────────────── */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform-origin: center;
+}
+
+/* ── Reduced Motion ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* ── Focus States (Accessibility) ─────────────── */
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* ── Typography Scale ─────────────────────────── */
+  .font-display {
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+  .font-hero-sub {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .font-h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .font-h2 {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .font-h3 {
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .font-overline {
+    font-size: 0.6875rem;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .font-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .font-body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .font-body-sm {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .font-label {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .font-caption {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
 }
